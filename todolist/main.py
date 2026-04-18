@@ -1,4 +1,18 @@
-tasks = []
+tasks  = []
+
+def parseDatabase ():
+    global tasks
+    with open("database","r", encoding="utf-8") as file:
+            tasks = file.read().splitlines()
+
+def writeInFile():
+    global tasks
+    with open("database","w", encoding="utf-8") as file:
+        file.seek(0)
+        for index in range(len(tasks)):
+            task = tasks[index]
+            file.write (task + "\n")
+
 def getInput():
     print("Введите команду")
     return input()
@@ -22,15 +36,16 @@ def handleCommand(command:str, argument:str=None)->None:
     if command == "remove":
         indexToRemove = int(argument)
         tasks.pop(indexToRemove)
-    
+        writeInFile()
+
     if command == "add":
         tasks.append(argument)
-        print("таск добавлен")
+        writeInFile()
 
-def main():
+def main(): 
     while True:
+        parseDatabase()
         prompt = getInput()
         parse(prompt)
-
 if __name__ == "__main__":
     main()
