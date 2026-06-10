@@ -5,8 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 </head>
-<body>
+<body> 
+    
     <h1>Мои задачи</h1>
-    {$tasks}
+    <form>
+        {$tasks}
+    
+    </form>
+    <form action="/add" method="post">
+        <input type="text" name="task" placeholder="Введите новую задачу">
+        <button type="submit">Добавить</button>
+    </form>
 </body>
 </html>
