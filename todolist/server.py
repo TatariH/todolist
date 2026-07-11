@@ -4,8 +4,12 @@ app = Flask(__name__)
 
 DONE_PATH = "/done/"
 
+SCRATCH_PATH = "/scratch/"
+
 def task_component(task, id):
-    return f"<div>{task}<button onclick='fetch(\"{DONE_PATH}{id}\")'>Выполнено</button></div><br>"
+    return f"<div>{task}" + f"<button onclick='fetch(\"{DONE_PATH}{id}\")'>Выполнено</button>" + f"<button onclick='fetch(\"{SCRATCH_PATH}{id}\")'>Перечеркнуть</button>" + "</div><br>"
+
+
 
 @app.route("/")
 def home():
@@ -31,6 +35,10 @@ def add_task():
         main.handleCommand("add", task)
 
     return redirect("/")
+
+@app.route("/scratch")
+def scratch_task(id):
+    main.handleCommand("scratch", id)
 
 
 if __name__ == "__main__":

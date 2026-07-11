@@ -24,6 +24,10 @@ def parse(prompt):
             return handleCommand("list")
         case "remove":
             return handleCommand(processed [0], processed [1])
+        case "scratch":
+            return handleCommand(processed [0], processed [1])
+        case "s ":
+            return handleCommand("error")
         case _:
             return handleCommand("add", prompt)
 
@@ -41,6 +45,20 @@ def handleCommand(command:str, argument:str=None)->None:
     if command == "add":
         tasks.append(argument)
         writeInFile()
+
+    if command == "scratch":
+        indexToScratch = int(argument)
+        print(indexToScratch)
+        task = tasks[indexToScratch]
+        print(task)
+        tasks[indexToScratch] = f"s {task}"
+        print(task)
+        writeInFile()
+
+    if command == "error":
+        print("error")
+    
+
 
 def main(): 
     while True:
